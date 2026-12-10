@@ -3,9 +3,13 @@ name: Java CI
 on: [push]
 
 jobs:
-  build:
+  library:
 
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: library
 
     steps:
     - uses: actions/checkout@v6
@@ -17,15 +21,64 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
     - name: Build with Gradle
-      run: |
-        cd ./library
-        ./gradlew build -PmavenTemplateMasterRepo=templatemaster -PmavenTemplateMasterUrl=https://maven.northconcepts.com/repositories/templatemaster -PmavenTemplateMasterGroupId=com.northconcepts -PmavenUser=${{ secrets.mavenUser }} -PmavenPassword=${{ secrets.mavenPassword }} --stacktrace
-        cd ../spring-boot-example
-        chmod +x gradlew
-        ./gradlew build
-        cd ../forms-example
-        chmod +x gradlew
-        ./gradlew build
-        cd ../article-submission-example
-        chmod +x gradlew
-        ./gradlew build
+      run: ./gradlew build -PmavenTemplateMasterRepo=templatemaster -PmavenTemplateMasterUrl=https://maven.northconcepts.com/repositories/templatemaster -PmavenTemplateMasterGroupId=com.northconcepts -PmavenUser=${{ secrets.mavenUser }} -PmavenPassword=${{ secrets.mavenPassword }} --stacktrace
+
+  spring-boot-example:
+
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: spring-boot-example
+
+    steps:
+    - uses: actions/checkout@v6
+    - name: Set up JDK 11
+      uses: actions/setup-java@v5
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+    - name: Build with Gradle
+      run: ./gradlew build
+
+  forms-example:
+
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: forms-example
+
+    steps:
+    - uses: actions/checkout@v6
+    - name: Set up JDK 11
+      uses: actions/setup-java@v5
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+    - name: Build with Gradle
+      run: ./gradlew build
+
+  article-submission-example:
+
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: article-submission-example
+
+    steps:
+    - uses: actions/checkout@v6
+    - name: Set up JDK 11
+      uses: actions/setup-java@v5
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+    - name: Build with Gradle
+      run: ./gradlew build
