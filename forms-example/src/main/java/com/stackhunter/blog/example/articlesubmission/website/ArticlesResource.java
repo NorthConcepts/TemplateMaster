@@ -131,12 +131,24 @@ public class ArticlesResource extends CrudResource<Long, Article> {
     @Override
     protected Page<Article> getPage(String keyword, String sortField, String namedFilterCode, int pageNumber, Integer pageSize) {
         int fromIndex = pageNumber * pageSize;
-        int toIndex = Math.min(fromIndex + pageSize, articles.size() - fromIndex);
+        int toIndex = Math.min(fromIndex + pageSize, articles.size());
         
         Sort sort = Util.isEmpty(sortField)?Sort.unsorted():Sort.by(sortField);
         
         // TODO sort articles
         
+        return new PageImpl<>(articles.subList(fromIndex, toIndex), PageRequest.of(pageNumber, pageSize, sort), articles.size());
+    }
+
+    @Override
+    protected Page<Article> getPage(String keyword, String sortField, int pageNumber, Integer pageSize) {
+        int fromIndex = pageNumber * pageSize;
+        int toIndex = Math.min(fromIndex + pageSize, articles.size());
+
+        Sort sort = Util.isEmpty(sortField)?Sort.unsorted():Sort.by(sortField);
+
+        // TODO sort articles
+
         return new PageImpl<>(articles.subList(fromIndex, toIndex), PageRequest.of(pageNumber, pageSize, sort), articles.size());
     }
 
